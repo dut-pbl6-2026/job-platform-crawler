@@ -1,7 +1,7 @@
 """Scrapy settings for job-platform-crawler (CRAWL-01-01, CRAWL-01-06).
 
 All environment-driven values use fail-open defaults for local dev;
-pipelines raise on missing config themselves (PR2).
+pipelines raise on missing config themselves.
 """
 
 import os
@@ -46,7 +46,6 @@ PAGE_SIZE = int(os.environ.get("PAGE_SIZE", "20"))
 # Job group filter, mirrors ?nhom_tin_tuyen_dung= on /search/ (None = all groups)
 NHOM_TIN_TUYEN_DUNG = os.environ.get("NHOM_TIN_TUYEN_DUNG") or None
 
-# Pipeline chain (classes land in PR2: feature/crawler-pipelines)
 ITEM_PIPELINES = {
     "crawler.pipelines.CleaningPipeline": 100,
     "crawler.pipelines.DedupPipeline": 200,

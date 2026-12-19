@@ -119,7 +119,7 @@ def _index_es(records: list[dict], es_url: str | None, es_index: str) -> None:
         if not index_exists(es, es_index):
             return
 
-        # Same _id and document shape as ElasticsearchPipeline (crawler/es_document.py):
+        # Same _id as the crawl path (job_doc_id = sha256 of source_url in crawler/es_document.py):
         # a seed job and a crawled job with the same source_url are one document.
         actions = [
             {

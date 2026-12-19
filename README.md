@@ -29,7 +29,7 @@ copy .env.example .env  # then fill values; never commit .env
 
 Single source of truth for env values:
 `../job-platform-infra/envs/.env.dev.example`.
-Required: `CRAWLER_TARGET`, `CRAWLER_API_BASE`. The pipelines also need `DATABASE_URL_CRAWLER`, and the publish step needs `KAFKA_BOOTSTRAP_SERVERS`; `ELASTICSEARCH_URL`/`ELASTICSEARCH_INDEX` are only checked (the crawler never creates or writes the index).
+Required: `CRAWLER_TARGET`, `CRAWLER_API_BASE`. The pipelines also need `DATABASE_URL_CRAWLER`, and the publish step needs `KAFKA_BOOTSTRAP_SERVERS`; `ELASTICSEARCH_URL`/`ELASTICSEARCH_INDEX` are only checked by the crawl pipeline (it never creates or writes the index; seed data is indexed by `seed_loader`).
 
 ## Run
 

@@ -1,4 +1,4 @@
-"""Elasticsearch document contract shared by ElasticsearchPipeline and seed_loader.
+"""Elasticsearch document contract shared by seed_loader and the job-events producer.
 
 Field names mirror search-svc's JobDocument (JSON names, src/Search.Core/Models/
 JobDocument.cs in job-platform-search-svc, checked at commit 260752e). search-svc
