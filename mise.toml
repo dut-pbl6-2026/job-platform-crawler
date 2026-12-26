@@ -1,25 +1,33 @@
+[tools]
+python = "3.12.16"
+
 [tasks.install]
 run = "pip install -r requirements.txt"
 description = "Install Python dependencies"
 
 [tasks.check-connectivity]
 run = "python scripts/check_connectivity.py"
+env = { _.file = ".env" }
 description = "Verify PG and ES connections"
 
 [tasks.crawl-dev]
 run = "scrapy crawl vieclam -s MAX_PAGES=10 -s HTTPCACHE_ENABLED=True -s LOG_LEVEL=INFO"
+env = { _.file = ".env" }
 description = "Dev crawl: 10 pages (~100 jobs), HTTP cache enabled"
 
 [tasks.crawl]
 run = "scrapy crawl vieclam -s MAX_PAGES=100 -s LOG_LEVEL=INFO"
+env = { _.file = ".env" }
 description = "Full crawl: 100 pages (~1000 jobs)"
 
 [tasks.crawl-500]
 run = "scrapy crawl vieclam -s MAX_PAGES=50 -s LOG_LEVEL=INFO"
+env = { _.file = ".env" }
 description = "Scale crawl: 50 pages (~500+ jobs), Day Wed target"
 
 [tasks.seed]
 run = "python scripts/seed_loader.py"
+env = { _.file = ".env" }
 description = "Load seed/jobs.json into PG + ES"
 
 [tasks.lint]
