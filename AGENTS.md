@@ -34,11 +34,9 @@ crawler/middlewares.py               -> BlockDetectionMiddleware (consecutive 40
 crawler/settings.py                  -> BOT_NAME, DOWNLOAD_DELAY, AUTOTHROTTLE, ROBOTSTXT_OBEY, ITEM_PIPELINES, RETRY_*
 crawler/extensions.py                -> CrawlStatsExtension (summary stats at spider close)
 scripts/seed_loader.py               -> bulk insert seed/jobs.json -> PG + ES
-scripts/generate_seed.py             -> expand seed/jobs.json to 550 records (one-time, deterministic)
-scripts/verify_500.py                -> verify 500+ dedup milestone in PG + ES
 scripts/check_connectivity.py        -> verify PG & ES before crawling
 seed/jobs.json                       -> 550 static records for fallback and demo
-tests/                               -> pytest unit tests (spider, pipelines, seed_loader, extensions, verify_500)
+tests/                               -> pytest unit tests (spider, pipelines, seed_loader, extensions)
 ```
 
 ## SRS mapping (CRAWL-01)
@@ -113,7 +111,7 @@ if not DATABASE_URL:
 ```
 
 - `.env` is git-ignored. Never commit credentials.
-- Single source of truth: `../job-platform-infra/envs/.env.dev.example` — sync via `mise run sync-env`.
+- Variables are listed in `.env.example`; copy it to `.env`. The infra env example does not carry the crawler variables.
 - Required env vars: `CRAWLER_TARGET`, `CRAWLER_API_BASE`, `DATABASE_URL_CRAWLER`. Optional: `ELASTICSEARCH_URL` / `ELASTICSEARCH_INDEX` (index check before publishing; default index `jobs`), `MAX_PAGES` (default 10), `PAGE_SIZE`, `NHOM_TIN_TUYEN_DUNG`. Publishing: `KAFKA_BOOTSTRAP_SERVERS` (+ `KAFKA_SASL_*`, `KAFKA_SECURITY_PROTOCOL`, `KAFKA_SSL_CA_LOCATION` as in SharedKernel), optional `KAFKA_TOPIC_JOB_EVENTS` (default `job-events`).
 
 ## Logging conventions
@@ -147,12 +145,11 @@ Examples:
 
 ```bash
 mise trust && mise install
-mise run sync-env
+cp .env.example .env         # then check the values
 mise run install             # pip install -r requirements.txt
 mise run check-connectivity  # verify PG & ES connections
 mise run crawl-dev           # 10 pages, ~100 jobs, HTTP cache on
 mise run crawl-500           # 50 pages, ~500+ jobs (Day Wed milestone)
-mise run verify-500          # verify 500+ dedup in PG + ES
 mise run verify              # lint + format + test before PR
 ```
 
